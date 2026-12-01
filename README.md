@@ -26,23 +26,26 @@ The outputs are integrated at a **Late Fusion Node** via an adaptive gating mech
 * **Interpretability:** Attention maps and fusion gates provide clinical insights into "why" a resistance call was made.
 
 ## Project layout
+
+```text
 VampNet/
 ├── requirements.txt
 ├── scripts/
-│   └── train.py                # CLI entry point
+│   └── train.py                 # CLI entry point
 └── src/
     └── vampnet/
         ├── utils.py             # seeding / device helpers
         ├── data_loading.py      # pickle loading
-        ├── chi_square_selection.py   # OPTIONAL SNP feature selection
+        ├── chi_square_selection.py  # OPTIONAL SNP feature selection
         ├── tokenizer_utils.py   # WordPiece tokenizer + variant encoder
         ├── dataset.py           # DrugDataset, prepare_data, data loaders
         ├── layers.py            # MAB / SAB / PMA / gated fusion building blocks
         ├── model.py             # DrugResistanceModel (VampNet)
         ├── metrics.py           # binary classification metrics
         ├── attention.py         # attention-based SNP importance (XAI)
-        └── engine.py            # train/eval loops
+        ├── engine.py            # train/eval loops
         └── experiment.py        # multi-seed experiment runner
+```
 
 ## Data format
 Each drug's data is a pickle file containing a dict with:
