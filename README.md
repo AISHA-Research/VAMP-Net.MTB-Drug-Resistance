@@ -49,8 +49,8 @@ VampNet/
 
 ## Data format
 Each drug's data is a pickle file containing a dict with:
-- pathA_input: list[list[str]] — per-sample list of SNP/variant token strings.
-- pathB_input: list[np.ndarray] — per-sample array of shape [num_variants, num_features].
+- path-1_input: list[list[str]] — per-sample list of SNP/variant token strings.
+- path-2_input: list[np.ndarray] — per-sample array of shape [num_variants, num_features].
 - y: binary labels (0 = susceptible, 1 = resistant).
 - (optional, only needed for --use-chi-square) presence_absence_input (SNP x sample matrix) and all_snps (SNP name list).
 
